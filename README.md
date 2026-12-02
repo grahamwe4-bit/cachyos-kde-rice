@@ -7,7 +7,7 @@
 
 A snapshot of a custom CachyOS KDE Plasma 6 desktop rice, assembled from the running setup on 2026-11-23. It includes the theme switcher, the seasonal/session widget, Waybar, Konsole profiles, Matrix and CAVA launchers, synchronized icons and color schemes, and the wallpaper collections.
 
-This repository is private because it contains a detailed personal desktop configuration. The copied files have home-directory paths removed or templated. No application binaries, backups, caches, personal desktop shortcuts, or credentials are included.
+The copied files have home-directory paths removed or templated. No application binaries, backups, caches, personal desktop shortcuts, or credentials are included.
 
 ## What is included
 
