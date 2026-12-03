@@ -1,0 +1,125 @@
+# Umbriel port of the Hyprland/Niri rice. No monitor names are hard-coded.
+[general]
+show_cheatsheet = false
+autostart = ["serpantinumd start"]
+
+[layout]
+mode = "scrolling"
+gap = 4
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 12
+
+[appearance.title_bar]
+mode = "off"
+
+[appearance.shadow]
+enabled = false
+
+[appearance.blur]
+enabled = true
+optimized = true
+passes = 2
+radius = 8
+
+[colors]
+background = "#0f2419"
+text_primary = "#fdf8ee"
+accent_primary = "#a8d8f0"
+backdrop = "#08160f"
+
+[colors.border]
+focused = "#a8d8f0"
+unfocused = "#1f402d"
+
+[[window_rule]]
+blur = true
+
+[input.keyboard]
+layout = "us"
+options = "grp:alt_shift_toggle"
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+accel_profile = "flat"
+disable_while_typing = false
+
+[input.mouse]
+accel_profile = "flat"
+
+[keybinds]
+"Mod+Return" = "spawn kitty"
+"Mod+F" = 'spawn if command -v librewolf >/dev/null 2>&1; then exec librewolf; else exec firefox; fi'
+"Mod+E" = 'spawn for app in ski thunar nautilus dolphin; do if command -v "$app" >/dev/null 2>&1; then exec "$app"; fi; done; exec xdg-open "$HOME"'
+"Mod+Q" = "window-close"
+"Mod+Alt+F" = "window-toggle-maximize-to-edges"
+"Mod+Shift+F" = "window-toggle-floating"
+"Mod+BackSpace" = "overview-toggle"
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "workspace-previous"
+"Mod+Down" = "workspace-next"
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+Up" = "window-move-to-workspace-previous"
+"Mod+Ctrl+Down" = "window-move-to-workspace-next"
+"Mod+Shift+Left" = { action = "window-modify-primary-extent -0.05", repeat = true }
+"Mod+Shift+Right" = { action = "window-modify-primary-extent +0.05", repeat = true }
+"Mod+Shift+Up" = { action = "window-modify-secondary-extent -0.05", repeat = true }
+"Mod+Shift+Down" = { action = "window-modify-secondary-extent +0.05", repeat = true }
+
+"Mod+R" = { action = "spawn serpantinum reload", repeat = false }
+"Mod+A" = { action = "spawn serpantinum msg bar autohide", repeat = false }
+"Mod+L" = { action = "spawn serpantinum lock", repeat = false }
+"XF86PowerOff" = { action = "spawn serpantinum lock", repeat = false }
+
+"Mod+C" = { action = "spawn serpantinum msg toggle clipboard", repeat = false }
+"Mod+D" = { action = "spawn serpantinum msg toggle launcher", repeat = false }
+"Mod+M" = { action = "spawn serpantinum msg toggle music", repeat = false }
+"Mod+B" = { action = "spawn serpantinum msg toggle system", repeat = false }
+"Mod+W" = { action = "spawn serpantinum msg toggle wallpaper", repeat = false }
+"Mod+S" = { action = "spawn serpantinum msg toggle calendar", repeat = false }
+"Mod+N" = { action = "spawn serpantinum msg toggle network", repeat = false }
+"Mod+V" = { action = "spawn serpantinum msg toggle volume", repeat = false }
+"Mod+H" = { action = "spawn serpantinum msg toggle settings", repeat = false }
+
+"Print" = { action = "spawn serpantinum screenshot", repeat = false }
+"Shift+Print" = { action = "spawn serpantinum screenshot --edit", repeat = false }
+"Super+Print" = { action = "spawn serpantinum screenshot --full", repeat = false }
+"Super+Shift+Print" = { action = "spawn serpantinum screenshot --full --edit", repeat = false }
+
+"XF86MonBrightnessDown" = { action = "spawn serpantinum brightness lower", repeat = true }
+"XF86MonBrightnessUp" = { action = "spawn serpantinum brightness raise", repeat = true }
+"XF86AudioMicMute" = { action = "spawn serpantinum volume mic-toggle", repeat = false }
+"XF86AudioMute" = { action = "spawn serpantinum volume mute-toggle", repeat = false }
+"XF86AudioLowerVolume" = { action = "spawn serpantinum volume lower", repeat = true }
+"XF86AudioRaiseVolume" = { action = "spawn serpantinum volume raise", repeat = true }
+"Mod+Space" = { action = "spawn playerctl play-pause", repeat = false }
+"XF86AudioPause" = { action = "spawn playerctl play-pause", repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", repeat = false }
+
+"Mod+1" = "workspace-switch 1"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+"Mod+0" = "workspace-switch 10"
+"Mod+Shift+0" = "window-move-to-workspace 10"

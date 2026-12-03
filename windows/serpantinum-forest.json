@@ -1,0 +1,27 @@
+{
+  "schemes": [
+    {
+      "name": "Serpantinum Forest",
+      "cursorColor": "#A8D8F0",
+      "selectionBackground": "#1F402D",
+      "background": "#0F2419",
+      "foreground": "#FDF8EE",
+      "black": "#08160F",
+      "red": "#D62839",
+      "green": "#3FAE5A",
+      "yellow": "#F6C945",
+      "blue": "#7CC0E3",
+      "purple": "#D977A8",
+      "cyan": "#5CC9A7",
+      "white": "#C9D6CC",
+      "brightBlack": "#668C77",
+      "brightRed": "#FF8A92",
+      "brightGreen": "#7DDD92",
+      "brightYellow": "#FFDC73",
+      "brightBlue": "#A8D8F0",
+      "brightPurple": "#F4A6B4",
+      "brightCyan": "#91E3CB",
+      "brightWhite": "#FDF8EE"
+    }
+  ]
+}

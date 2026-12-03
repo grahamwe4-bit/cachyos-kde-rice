@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-    printf '%s\n' 'Usage: bash install.sh {hyprland|niri} [--dry-run] [--shell-appearance]'
+    printf '%s\n' 'Usage: bash install.sh {hyprland|niri|sway|mango|umbriel} [--dry-run] [--shell-appearance]'
 }
 
 [[ $# -gt 0 ]] || { usage >&2; exit 2; }
@@ -13,6 +13,9 @@ appearance=0
 case "$mode" in
     hyprland) configs=(hypr/hyprland.lua hypr/config/{autostart,cachyos-rice,env,keybinds,monitors,settings,variables}.lua) ;;
     niri) configs=(niri/config.kdl) ;;
+    sway) configs=(sway/config) ;;
+    mango) configs=(mango/config.conf) ;;
+    umbriel) configs=(umbriel/config.toml) ;;
     -h|--help) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
 esac
@@ -49,6 +52,7 @@ back_up() {
 }
 
 for rel in "${configs[@]}"; do
+    [[ -f "$src/$rel" ]] || { printf 'Missing source file: %s\n' "$src/$rel" >&2; exit 1; }
     if [[ -L "$cfg/$rel" || -d "$cfg/$rel" ]]; then
         printf 'Refusing to replace a symbolic link or directory: %s\n' "$cfg/$rel" >&2
         exit 1

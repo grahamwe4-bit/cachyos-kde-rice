@@ -1,0 +1,133 @@
+# GlazeWM for Windows 11, based on the Serpantinum rice.
+# Windows Explorer and the native taskbar stay in place.
+general:
+  startup_commands: []
+  shutdown_commands: []
+  config_reload_commands: []
+  focus_follows_cursor: false
+  toggle_workspace_on_refocus: false
+  cursor_jump: { enabled: false, trigger: 'monitor_focus' }
+  hide_method: 'cloak'
+  show_all_in_taskbar: false
+
+gaps:
+  scale_with_dpi: true
+  inner_gap: '4px'
+  outer_gap: { top: '6px', right: '6px', bottom: '6px', left: '6px' }
+
+window_effects:
+  focused_window:
+    border: { enabled: true, color: '#a8d8f0' }
+    corner_style: { enabled: true, style: 'rounded' }
+  other_windows:
+    border: { enabled: true, color: '#1f402d' }
+    corner_style: { enabled: true, style: 'rounded' }
+
+window_behavior:
+  initial_state: 'tiling'
+  state_defaults:
+    floating: { centered: true, shown_on_top: false }
+    fullscreen: { maximized: true, shown_on_top: false }
+
+workspaces:
+  - name: '1'
+  - name: '2'
+  - name: '3'
+  - name: '4'
+  - name: '5'
+  - name: '6'
+  - name: '7'
+  - name: '8'
+  - name: '9'
+  - name: '10'
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'zebar' }
+      - window_process: { equals: 'YASB' }
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+      - window_process: { equals: 'EXCEL' }
+        window_class: { not_regex: 'XLMAIN' }
+      - window_process: { equals: 'WINWORD' }
+        window_class: { not_regex: 'OpusApp' }
+      - window_process: { equals: 'POWERPNT' }
+        window_class: { not_regex: 'PPTFrameClass' }
+
+binding_modes: []
+keybindings:
+  - commands: ['shell-exec wt']
+    bindings: ['ctrl+alt+enter']
+  - commands: ['shell-exec explorer.exe']
+    bindings: ['ctrl+alt+e']
+  - commands: ['close']
+    bindings: ['ctrl+alt+q']
+  - commands: ['toggle-fullscreen']
+    bindings: ['ctrl+alt+f']
+  - commands: ['toggle-floating --centered']
+    bindings: ['ctrl+alt+shift+f']
+  - commands: ['toggle-tiling-direction']
+    bindings: ['ctrl+alt+v']
+  - commands: ['wm-toggle-pause']
+    bindings: ['ctrl+alt+shift+p']
+  - commands: ['wm-reload-config']
+    bindings: ['ctrl+alt+shift+r']
+  - commands: ['wm-exit']
+    bindings: ['ctrl+alt+shift+q']
+  - commands: ['focus --direction left']
+    bindings: ['ctrl+alt+left']
+  - commands: ['move --direction left']
+    bindings: ['ctrl+alt+shift+left']
+  - commands: ['focus --direction right']
+    bindings: ['ctrl+alt+right']
+  - commands: ['move --direction right']
+    bindings: ['ctrl+alt+shift+right']
+  - commands: ['focus --direction up']
+    bindings: ['ctrl+alt+up']
+  - commands: ['move --direction up']
+    bindings: ['ctrl+alt+shift+up']
+  - commands: ['focus --direction down']
+    bindings: ['ctrl+alt+down']
+  - commands: ['move --direction down']
+    bindings: ['ctrl+alt+shift+down']
+  - commands: ['focus --workspace 1']
+    bindings: ['ctrl+alt+1']
+  - commands: ['move --workspace 1']
+    bindings: ['ctrl+alt+shift+1']
+  - commands: ['focus --workspace 2']
+    bindings: ['ctrl+alt+2']
+  - commands: ['move --workspace 2']
+    bindings: ['ctrl+alt+shift+2']
+  - commands: ['focus --workspace 3']
+    bindings: ['ctrl+alt+3']
+  - commands: ['move --workspace 3']
+    bindings: ['ctrl+alt+shift+3']
+  - commands: ['focus --workspace 4']
+    bindings: ['ctrl+alt+4']
+  - commands: ['move --workspace 4']
+    bindings: ['ctrl+alt+shift+4']
+  - commands: ['focus --workspace 5']
+    bindings: ['ctrl+alt+5']
+  - commands: ['move --workspace 5']
+    bindings: ['ctrl+alt+shift+5']
+  - commands: ['focus --workspace 6']
+    bindings: ['ctrl+alt+6']
+  - commands: ['move --workspace 6']
+    bindings: ['ctrl+alt+shift+6']
+  - commands: ['focus --workspace 7']
+    bindings: ['ctrl+alt+7']
+  - commands: ['move --workspace 7']
+    bindings: ['ctrl+alt+shift+7']
+  - commands: ['focus --workspace 8']
+    bindings: ['ctrl+alt+8']
+  - commands: ['move --workspace 8']
+    bindings: ['ctrl+alt+shift+8']
+  - commands: ['focus --workspace 9']
+    bindings: ['ctrl+alt+9']
+  - commands: ['move --workspace 9']
+    bindings: ['ctrl+alt+shift+9']
+  - commands: ['focus --workspace 10']
+    bindings: ['ctrl+alt+0']
+  - commands: ['move --workspace 10']
+    bindings: ['ctrl+alt+shift+0']
