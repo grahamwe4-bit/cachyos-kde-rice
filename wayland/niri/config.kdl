@@ -1,0 +1,120 @@
+// Niri port of the live Hyprland + Serpantinum setup (Niri 26.04).
+// Let the compositor select displays automatically; no laptop-specific output is hardcoded.
+prefer-no-csd
+
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+            options "grp:alt_shift_toggle"
+        }
+    }
+    touchpad {
+        tap
+        natural-scroll
+        accel-profile "flat"
+    }
+    mouse {
+        accel-profile "flat"
+    }
+}
+
+layout {
+    gaps 4
+    border {
+        width 2
+        active-color "#a8d8f0"
+        inactive-color "#1f402d"
+    }
+    focus-ring {
+        off
+    }
+}
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+layer-rule {
+    match namespace="^wallpaper-overview$"
+    place-within-backdrop true
+}
+
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
+spawn-at-startup "serpantinumd" "start"
+
+binds {
+    Mod+Return { spawn "kitty"; }
+    Mod+F { spawn "sh" "-c" "for app in librewolf firefox; do if command -v \"$app\" >/dev/null 2>&1; then exec \"$app\"; fi; done"; }
+    Mod+E { spawn "sh" "-c" "for app in ski thunar nautilus dolphin; do if command -v \"$app\" >/dev/null 2>&1; then exec \"$app\"; fi; done; exec xdg-open \"$HOME\""; }
+    Mod+Q { close-window; }
+    Mod+Alt+F { maximize-window-to-edges; }
+    Mod+Shift+F { toggle-window-floating; }
+    Mod+BackSpace { toggle-overview; }
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-or-workspace-up; }
+    Mod+Down { focus-window-or-workspace-down; }
+    Mod+Ctrl+Left { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+Up { move-column-to-workspace-up; }
+    Mod+Ctrl+Down { move-column-to-workspace-down; }
+    Mod+Shift+Left { set-column-width "-5%"; }
+    Mod+Shift+Right { set-column-width "+5%"; }
+    Mod+Shift+Up { set-window-height "-5%"; }
+    Mod+Shift+Down { set-window-height "+5%"; }
+    Print { spawn "serpantinum" "screenshot"; }
+    Shift+Print { spawn "serpantinum" "screenshot" "--edit"; }
+    Super+Print { spawn "serpantinum" "screenshot" "--full"; }
+    Super+Shift+Print { spawn "serpantinum" "screenshot" "--full" "--edit"; }
+    Mod+L { spawn "serpantinum" "lock"; }
+    XF86PowerOff { spawn "serpantinum" "lock"; }
+    Mod+R { spawn "serpantinum" "reload"; }
+    Mod+A { spawn "serpantinum" "msg" "bar" "autohide"; }
+    Mod+C { spawn "serpantinum" "msg" "toggle" "clipboard"; }
+    Mod+D { spawn "serpantinum" "msg" "toggle" "launcher"; }
+    Mod+M { spawn "serpantinum" "msg" "toggle" "music"; }
+    Mod+B { spawn "serpantinum" "msg" "toggle" "system"; }
+    Mod+W { spawn "serpantinum" "msg" "toggle" "wallpaper"; }
+    Mod+S { spawn "serpantinum" "msg" "toggle" "calendar"; }
+    Mod+N { spawn "serpantinum" "msg" "toggle" "network"; }
+    Mod+V { spawn "serpantinum" "msg" "toggle" "volume"; }
+    Mod+H { spawn "serpantinum" "msg" "toggle" "settings"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "serpantinum" "brightness" "lower"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "serpantinum" "brightness" "raise"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "serpantinum" "volume" "mic-toggle"; }
+    XF86AudioMute allow-when-locked=true { spawn "serpantinum" "volume" "mute-toggle"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "serpantinum" "volume" "lower"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "serpantinum" "volume" "raise"; }
+    Mod+Space allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPause allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    Mod+1 { focus-workspace 1; }
+    Mod+Shift+1 { move-window-to-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+Shift+2 { move-window-to-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+Shift+4 { move-window-to-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+Shift+5 { move-window-to-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+Shift+6 { move-window-to-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+Shift+7 { move-window-to-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+Shift+8 { move-window-to-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Shift+9 { move-window-to-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+    Mod+Shift+0 { move-window-to-workspace 10; }
+}
