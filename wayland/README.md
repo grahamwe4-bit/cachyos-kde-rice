@@ -17,6 +17,11 @@ the overview. Hyprland-only animations, compositor blur, and the old
 `hyprctl` theme synchronization are not ported. Serpantinum's own panel and
 wallpaper features are still available on Niri.
 
+## Tutorials
+
+- [Hyprland: install, try the keybinds, and roll back](HYPRLAND.md)
+- [Niri: install, start a session, and roll back](NIRI.md)
+
 ## Setup
 
 1. Install [Serpantinum](https://serpantinum.dev/installation) first, plus
